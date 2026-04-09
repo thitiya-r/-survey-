@@ -1,0 +1,36 @@
+var ss = SpreadsheetApp.getActiveSpreadsheet();
+var sheet = ss.getSheetByName("Sheet1"); // ตรวจสอบชื่อ Sheet
+
+function doPost(e) {
+  var data = e.parameter;
+  sheet.appendRow([new Date(), data.q1, data.q2, data.q3, data.q4, data.q5]);
+  return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Survey</title>
+</head>
+<body>
+    <form id="surveyForm">
+        1. <input type="text" name="q1" required><br>
+        2. <input type="text" name="q2" required><br>
+        3. <input type="text" name="q3" required><br>
+        4. <input type="text" name="q4" required><br>
+        5. <input type="text" name="q5" required><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const scriptURL = https://script.google.com/macros/s/AKfycbyhtI2GaW3MhmirgSw7OL5b7afDWPVXSDHVFlu6f41ytuOytNcBvW88UsZIMUQ_OWFT/exec
+        const form = document.getElementById('surveyForm')
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => alert('Success!', response))
+            .catch(error => console.error('Error!', error.message))
+        })
+    </script>
+</body>
+</html>
